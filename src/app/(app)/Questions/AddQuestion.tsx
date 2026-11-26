@@ -386,7 +386,7 @@ export default function AddQuestion() {
 
             {image && <Image source={{ uri: image }} style={{ width: 200, height: 150}} />}
           </View>
-            <Text>{isRecOrPlaying ? 'rec or playing' : 'not rec or plaaying'}</Text>
+            {/* <Text>{isRecOrPlaying ? 'rec or playing' : 'not rec or plaaying'}</Text> */}
           <View className="gap-1">
             <Text className="text-base text-neutral-500 font-medium">
               Dicas

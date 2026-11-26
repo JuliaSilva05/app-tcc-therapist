@@ -1,29 +1,61 @@
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useLocation } from 'react-router-dom';
 import { Alert, Pressable, Text, TextInput, View } from "react-native";
-import { useLocalSearchParams, usePathname } from "expo-router";
+import { router, useLocalSearchParams, usePathname } from "expo-router";
 import MaterialIcons from "@react-native-vector-icons/material-icons";
 import { useEffect, useState } from "react";
 import axiosInstance from "@/services/apiConfig";
 import { CircularProgressIndicator, Host, SelectableDropdownMenuItem } from "@expo/ui/jetpack-compose";
+import Moment from 'moment';
+import { Divider } from "react-native-elements";
 
 type PatientInfo = {
+  _id: string;
   name: string;
   email: string;
   patientDisplayName: string;
 }
 
 type PatientHistory = {
+  _id: string;
+  createdAt: any;
+  submittedAt: any;
   title: string;
   status: string;
-  recordings: any[];
+  recordingsCount: number;
 }
+
+interface Statuses {
+  [key: string]: {
+    label: string;
+    color: string;
+  }
+}
+
+const STATUSES: Statuses = {
+  pending: {
+    label: "Pendente",
+    color: "#FF8D28",
+  },
+  submitted: {
+    label: "Esperando correção",
+    color: "#34C759",
+  },
+  done: {
+    label: "Feito",
+    color: "#000000",
+  },
+  not_done: {
+    label: "Refazer",
+    color: "#FF383C",
+  },
+};
 
 export default function PatientProfile () {
   const { linkId, patientId } = useLocalSearchParams();
   const [isLoading, setIsLoading] = useState(false);
   const [patientInfo, setPatientInfo] = useState<PatientInfo>();
-  const [patientHistory, setPatientHistory] = useState<patientHistory[]>();
+  const [patientHistory, setPatientHistory] = useState<PatientHistory[]>();
 
   const [editing, setEditing] = useState(false);
   const [newDisplayName, setNewDisplayName] = useState('');
@@ -116,11 +148,18 @@ export default function PatientProfile () {
           </View>
 
       )}
-      <View className="">
-        <Text className="text-lg font-medium border-b ">Histórico de Atividades</Text>
+
+      <Divider />
+      <View className="flex-1 gap-3">
+
+        <View className="border-b p-1">
+          <Text className="text-lg font-medium">Histórico de Atividades</Text>
+        </View>
         {patientHistory?.map(v => {
+          const statusInfo = STATUSES[`${v.status}`];
+
           return (
-            <View className="flex flex-col p-4 border-l border-b rounded-lg">
+            <View className="flex flex-col p-4 border-l border-b rounded-bl-3xl gap-3">
               <View className="flex flex-row gap-3">
                 <View className="flex flex-col w-1/2">
                   <Text className="text-neutral-500">Atividade</Text>
@@ -129,10 +168,48 @@ export default function PatientProfile () {
 
                 <View className="flex flex-col w-1/2">
                   <Text className="text-neutral-500">Status</Text>
-                  {/* <SelectableDropdownMenuItem
-                    selected={v.status}
-                  /> */}
-                  <Text>{v.status}</Text>
+                  <Text>{statusInfo.label}</Text>
+                </View>
+
+              </View>
+
+              <View className="flex flex-row gap-3">
+                
+
+                <View className="flex flex-col w-1/2">
+                  <Text className="text-neutral-500">Data da atribuição: </Text>
+                  <Text>{Moment(v.createdAt).format("DD/MM/YYYY")}</Text>
+                </View>
+
+                <View className="flex flex-col w-1/2">
+                  <Text className="text-neutral-500">Envio mais recente:</Text>
+                  <Text>{Moment(v.submittedAt).format("DD/MM/YYYY")}</Text>
+                </View>
+
+              </View>
+
+              <View className="flex flex-row gap-3">
+                
+                <View className="flex flex-col w-1/2">
+                  <Text className="text-neutral-500">Gravações: </Text>
+                  <Text>{v.recordingsCount}</Text>
+                </View>
+
+                <View className="flex flex-col w-1/2 items-center justify-center">
+                  <Pressable className="flex flex-row gap-1 items-center justify-center bg-sky-200 rounded-full border px-3 py-2"
+                    onPress={() => {router.navigate({
+                      pathname: "/(app)/Patients/PatientCorrection", 
+                      params: {
+                        assignmentId: v._id,
+                      }
+                    })}}
+                  >
+                    <MaterialIcons
+                      name="edit"
+                      size={20}
+                    />
+                    <Text className="font-medium">Corrigir</Text>
+                  </Pressable>
                 </View>
 
               </View>

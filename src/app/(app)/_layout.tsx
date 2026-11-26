@@ -42,6 +42,14 @@ export default function AppLayout() {
           ...homeHeaderIcon
         }}
       />
+      <Stack.Screen name="Patients/PatientCorrection" 
+        options={{
+          title: "Correção", 
+          headerTitleAlign: "center",
+          ...homeHeaderIcon,
+          headerShadowVisible: false,
+        }}
+      />
       <Stack.Screen name="Questions/index" 
         options={{
           title: "Questões", 
@@ -80,20 +88,7 @@ export default function AppLayout() {
           headerShadowVisible: false,
         }}
       />
-      {/* <Stack.Screen name="Questions/QuestionsTab" 
-        options={{
-          title: "Lista de Questões", 
-          headerTitleAlign: "center",
-          ...homeHeaderIcon,
-        }}
-      />
-      <Stack.Screen name="Questions/FoldersTab" 
-        options={{
-          title: "Categorias", 
-          headerTitleAlign: "center",
-          ...homeHeaderIcon,
-        }}
-      /> */}
+      
     </Stack>
   );
 };
