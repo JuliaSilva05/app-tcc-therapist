@@ -1,56 +1,91 @@
-# Welcome to your Expo app 👋
+# app-tcc-therapist
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicativo móvel desenvolvido para o Trabalho de Conclusão de Curso **Software de Apoio à Terapia de Pessoas com Afasia de Broca**, do curso de Ciência da Computação da Universidade Católica de Pernambuco (UNICAP).
 
-## Get started
+## Sobre o projeto
 
-1. Install dependencies
+Este repositório contém o aplicativo destinado a fonoaudiólogos, desenvolvido para auxiliar na elaboração e organização de atividades terapêuticas personalizadas para pacientes com afasia de Broca.
 
-   ```bash
-   npm install
-   ```
+O aplicativo permite que profissionais criem questões utilizando textos, imagens e dicas, organizem essas questões em atividades e as atribuam a pacientes vinculados.
 
-2. Start the app
+O projeto integra um sistema composto por dois aplicativos móveis e um backend compartilhado.
 
-   ```bash
-   npx expo start
-   ```
+## Tecnologias utilizadas
 
-In the output, you'll find options to open the app in a
+- **React Native:** desenvolvimento do aplicativo móvel.
+- **TypeScript:** linguagem utilizada na implementação.
+- **Expo:** ferramentas de desenvolvimento e execução.
+- **Expo Router:** navegação entre telas.
+- **NativeWind:** estilização das interfaces.
+- **Node.js, MongoDB e Cloudflare R2:** tecnologias utilizadas pelos serviços de backend e armazenamento.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Funcionalidades
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+O aplicativo contempla:
 
-## Get a fresh project
+- Cadastro e autenticação de fonoaudiólogos.
+- Pesquisa de pacientes cadastrados.
+- Envio de solicitações de vínculo pelo aplicativo.
+- Visualização de pacientes vinculados e suas informações.
+- Personalização dos nomes de exibição dos pacientes.
+- Criação de questões com enunciados, imagens, dicas e recursos de áudio.
+- Consulta de questões cadastradas.
+- Criação de atividades utilizando questões previamente cadastradas.
+- Atribuição de atividades a pacientes.
+- Consulta das atividades criadas e dos pacientes aos quais foram atribuídas.
 
-When you're ready, run:
+Algumas funcionalidades previstas ainda estão em desenvolvimento, incluindo edição e exclusão de questões e atividades, organização por categorias, convites por e-mail e correção das respostas enviadas pelos pacientes.
+
+## Instalação e execução
+
+### Pré-requisitos
+
+- Node.js e npm.
+- Ambiente Expo configurado.
+- Dispositivo Android para os testes.
+- Backend da aplicação configurado e acessível.
+
+### Executando localmente
+
+Clone o repositório:
 
 ```bash
-npm run reset-project
+git clone https://github.com/JuliaSilva05/app-tcc-therapist.git
+cd app-tcc-therapist
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Instale as dependências:
 
-### Other setup steps
+```bash
+npm install
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Inicie o projeto:
 
-## Learn more
+```bash
+npx expo start
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Siga as instruções apresentadas no terminal para executar o aplicativo em um ambiente compatível.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Para utilizar as funcionalidades que dependem de informações armazenadas, o backend deve estar em execução e o endereço da API deve estar configurado corretamente.
 
-## Join the community
+O desenvolvimento e os testes acadêmicos foram realizados principalmente em um dispositivo Android.
 
-Join our community of developers creating universal apps.
+## Repositórios relacionados
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- [Backend da aplicação](https://github.com/JuliaSilva05/app-tcc-api)
+- [Aplicativo dos pacientes](https://github.com/JuliaSilva05/app-tcc-patient)
+
+## Estado do projeto
+
+O aplicativo representa uma versão inicial da ferramenta proposta no TCC. Embora parte das funcionalidades de gerenciamento de pacientes e criação de atividades tenha sido implementada, ainda existem recursos pendentes e oportunidades de aperfeiçoamento.
+
+Como continuidade do projeto, estão previstas melhorias funcionais, avaliações de usabilidade e acessibilidade e testes em outros dispositivos e sistemas operacionais.
+
+## Autoria
+
+**Júlia Silva Souto**
+
+Trabalho de Conclusão de Curso — Ciência da Computação  
+Universidade Católica de Pernambuco (UNICAP), 2026.
