@@ -183,7 +183,7 @@ export default function PatientProfile () {
 
                 <View className="flex flex-col w-1/2">
                   <Text className="text-neutral-500">Envio mais recente:</Text>
-                  <Text>{Moment(v.submittedAt).format("DD/MM/YYYY")}</Text>
+                  <Text>{v.submittedAt ? Moment(v.submittedAt).format("DD/MM/YYYY") : "Pendente"}</Text>
                 </View>
 
               </View>
