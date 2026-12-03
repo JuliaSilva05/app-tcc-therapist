@@ -47,7 +47,7 @@ const Home = () => {
   const { user, signOut } = useSession();
   return (
     <SafeAreaView>
-      <Text>{user}</Text>
+      {/* <Text>{user}</Text> */}
       <Button title="logout-wip" onPress={() => signOut()} />
       <FlatList 
         data={createRows(options, 2)}

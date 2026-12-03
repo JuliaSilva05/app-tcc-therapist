@@ -17,9 +17,11 @@ import {
 import Tips from "./Tips";
 import axiosInstance from "@/services/apiConfig";
 import { useSession } from "@/context/ctx";
-import { Blob } from 'expo-blob';
 import { CircularProgressIndicator, Host } from "@expo/ui/jetpack-compose";
 import { router } from "expo-router";
+
+import { File } from "expo-file-system";
+import { fetch } from "expo/fetch";
 
 type Questions = {
   title: string;
@@ -62,8 +64,34 @@ export default function AddQuestion() {
   };
 
   const stopRecording = async () => {
-    // The recording will be available on `audioRecorder.uri`.
+    // Capture duration before stopping
+    const durationSec = Math.round(
+      recorderState.durationMillis / 1000
+    );
+
+    // Finish recording before accessing the file
     await audioRecorder.stop();
+
+    const uri = audioRecorder.uri;
+
+    if (!uri) {
+      throw new Error("Audio recording URI not found");
+    }
+
+    const audioFile = new File(uri);
+
+    setDescriptionAudio({
+      url: uri,
+      mimeType: "audio/mp4",
+      durationSec,
+      sizeBytes: audioFile.size,
+    });
+
+    console.log("Recorded audio:", {
+      uri,
+      size: audioFile.size,
+      mimeType: "audio/mp4",
+    });
   };
 
   useEffect(() => {
@@ -143,12 +171,13 @@ export default function AddQuestion() {
           Alert.alert("data ok");
 
           const { imageUpload, descriptionAudioUpload, tipsUploads } = data.uploads;
-
-          const imageBlob = new Blob([image], { type: `image/${image.split(".").pop()}` });
+          
+          const imageFile = new File(image);
+          // const imageBlob = new Blob([image], { type: `image/${image.split(".").pop()}` });
           const imagePut = await fetch(imageUpload.putUrl, {
             method: 'PUT',
             headers: { 'Content-Type': imageUpload.contentType }, // must match what the server signed
-            body: imageBlob,
+            body: imageFile,
           });
           if (!imagePut.ok) throw new Error(`Upload failed ${imagePut.status}`);
 
@@ -178,7 +207,7 @@ export default function AddQuestion() {
             }
           }
 
-          router.navigate("/Questions");
+          router.dismissTo("/(app)/Questions");
         }        
       } else {
         Alert.alert("É necessário no mínimo título, pergunta e imagem!");
@@ -228,9 +257,11 @@ export default function AddQuestion() {
         </View>
 
       {isLoading ? (
-        <Host>
-          <CircularProgressIndicator />
-        </Host>
+        <View className="items-center">
+          <Host matchContents>
+            <CircularProgressIndicator />
+          </Host>
+        </View>
       ) : (
         <>
           <View className="gap-1">
@@ -355,7 +386,7 @@ export default function AddQuestion() {
 
             {image && <Image source={{ uri: image }} style={{ width: 200, height: 150}} />}
           </View>
-            <Text>{isRecOrPlaying ? 'rec or playing' : 'not rec or plaaying'}</Text>
+            {/* <Text>{isRecOrPlaying ? 'rec or playing' : 'not rec or plaaying'}</Text> */}
           <View className="gap-1">
             <Text className="text-base text-neutral-500 font-medium">
               Dicas

@@ -2,6 +2,7 @@ import MaterialIcons from "@react-native-vector-icons/material-icons";
 import { AudioModule, RecordingPresets, setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus, useAudioRecorder, useAudioRecorderState } from "expo-audio";
 import { useEffect } from "react";
 import { Pressable, TextInput, View, Text, Alert } from "react-native";
+import { File } from "expo-file-system";
 
 type Audio = {
   url: string | null;
@@ -28,34 +29,68 @@ type Props = {
 export default function Tips({index, currentTip, tips, setTips, isRecOrPlaying, setIsRecOrPlaying} : Props) {
   console.log(index, 'currentTip',currentTip);
 
-    const audioRecorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
-    const recorderState = useAudioRecorderState(audioRecorder);
+  const audioRecorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
+  const recorderState = useAudioRecorderState(audioRecorder);
+
+  const record = async () => {
+    await audioRecorder.prepareToRecordAsync();
+    audioRecorder.record();
+  };
+
+  const stopRecording = async () => {
+    // Capture duration before stopping
+    const durationSec = Math.round(
+      recorderState.durationMillis / 1000
+    );
+
+    // Finish recording before accessing the file
+    await audioRecorder.stop();
+
+    const uri = audioRecorder.uri;
+    
+    if (!uri) {
+      throw new Error("Audio recording URI not found");
+    }
+
+    const audioFile = new File(uri);
+
+    setTips((current: any[]) => 
+      current?.map(
+        (tip, tipIndex) => 
+          tipIndex === index ? {
+            ...tip,
+            audio: {
+              url: uri,
+              mimeType: "audio/mp4",
+              durationSec,
+              sizeBytes: audioFile.size,
+            },
+          } : tip
+      )
+    )
+
+    console.log("Recorded audio:", {
+      uri,
+      size: audioFile.size,
+      mimeType: "audio/mp4",
+    });
+  };
   
-    const record = async () => {
-      await audioRecorder.prepareToRecordAsync();
-      audioRecorder.record();
-    };
-  
-    const stopRecording = async () => {
-      // The recording will be available on `audioRecorder.uri`.
-      await audioRecorder.stop();
-    };
-  
-    useEffect(() => {
-      (async () => {
-        const status = await AudioModule.requestRecordingPermissionsAsync();
-        if (!status.granted) {
-          Alert.alert('Permission to access microphone was denied');
-        }
-  
-        setAudioModeAsync({
-          playsInSilentMode: true,
-          allowsRecording: true,
-          // To record in the background, also set allowsBackgroundRecording: true
-          // and enable the enableBackgroundRecording config plugin option.
-        });
-      })();
-    }, []);
+  useEffect(() => {
+    (async () => {
+      const status = await AudioModule.requestRecordingPermissionsAsync();
+      if (!status.granted) {
+        Alert.alert('Permission to access microphone was denied');
+      }
+
+      setAudioModeAsync({
+        playsInSilentMode: true,
+        allowsRecording: true,
+        // To record in the background, also set allowsBackgroundRecording: true
+        // and enable the enableBackgroundRecording config plugin option.
+      });
+    })();
+  }, []);
 
   const tipAudioPlayer = useAudioPlayer(currentTip.audio?.url, {
     updateInterval: 1000,
